@@ -1,0 +1,25 @@
+import * as s from "../core/validation/index.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+
+export type WallClockWindow = {
+  /**
+   * The time zone to use when the alarm aligns the evaluation window to clock boundaries. You can
+   * specify an IANA time zone name (for example, America/New_York), a fixed UTC offset (for
+   * example, +05:30), or an offset-prefixed identifier (for example, UTC+05:30). The offset must be
+   * aligned to a multiple of 5 minutes. If you don't specify a time zone, CloudWatch uses UTC. The
+   * time zone affects window alignment for all periods, including periods of one hour or shorter.
+   */
+  timezone?: string;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
+};
+
+export const wallClockWindowSchema: Schema<WallClockWindow> = s.object<WallClockWindow>(
+  {
+    timezone: s.optional(s.string()),
+    _keysMap: {
+      timezone: "Timezone",
+    },
+  },
+  { additionalProperties: s.json() },
+);
